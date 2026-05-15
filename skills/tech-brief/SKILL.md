@@ -41,7 +41,9 @@ ToolSearch(query="select:mcp__tavily__tavily_search,mcp__tavily__tavily_extract"
 
 ### 0.2 Vault path 결정
 
-1. `Read(~/.claude/tech-brief.local.md)` 시도. 존재하고 YAML frontmatter `vault_path` 있으면 사용. 없으면 default `~/Documents/vault`
+wooksang-marketplace 플러그인들이 생성한 모든 문서는 `~/workspace/wooksang-marketplace-documents/<plugin>/` 하위로 모입니다. 이 skill은 `tech-brief` 하위에 daily/weekly 디렉토리를 사용합니다.
+
+1. `Read(~/.claude/tech-brief.local.md)` 시도. 존재하고 YAML frontmatter `vault_path` 있으면 사용 (사용자가 명시적으로 별도 위치를 원하는 경우만). 없으면 default `~/workspace/wooksang-marketplace-documents`
 2. Target 디렉토리: `<vault_path>/tech-brief/daily/` 와 `<vault_path>/tech-brief/weekly/`
 3. `Bash(mkdir -p <vault_path>/tech-brief/daily <vault_path>/tech-brief/weekly)` 실행
 4. 쓰기 권한 없으면 (`mkdir` 실패) `~/Documents/tech-brief-fallback/`로 fallback + chat에 경고

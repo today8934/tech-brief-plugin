@@ -48,17 +48,17 @@
 
 ## 설정
 
-`~/.claude/tech-brief.local.md` (선택):
+`~/.claude/tech-brief.local.md` (선택, 별도 위치로 오버라이드할 때만):
 
 ```yaml
 ---
-vault_path: ~/Documents/vault
+vault_path: ~/workspace/wooksang-marketplace-documents
 include_tier2: true
 weekly_anchor_day: monday
 ---
 ```
 
-기본값: `vault_path: ~/Documents/vault`, `include_tier2: true`, `weekly_anchor_day: monday`.
+기본값: `vault_path: ~/workspace/wooksang-marketplace-documents`, `include_tier2: true`, `weekly_anchor_day: monday`.
 
 ## Vault 구조
 
@@ -70,7 +70,7 @@ weekly_anchor_day: monday
     └── YYYY-Www.md          # ISO week
 ```
 
-`overnight-market-report-plugin`과 같은 vault 디렉토리(`~/Documents/vault`) 공유 권장 — 두 플러그인이 각각 하위 디렉토리를 사용해 충돌 없음.
+wooksang-marketplace 플러그인들은 모두 `~/workspace/wooksang-marketplace-documents/<plugin>/` 하위에 산출물을 저장하므로 `overnight-market-report-plugin`·`backend-jobs-brief-plugin`·`musinsa-brief-plugin`·`kr-market-report-plugin`과 같은 vault를 자연스럽게 공유합니다 (각 플러그인이 자기 하위 디렉토리만 사용해 충돌 없음).
 
 ## 출력 예시
 

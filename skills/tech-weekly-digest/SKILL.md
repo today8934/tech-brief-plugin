@@ -32,7 +32,7 @@ ISO week 시작은 월요일.
 
 ## Step 1. Vault path & file glob
 
-1. `Read(~/.claude/tech-brief.local.md)` 시도해 `vault_path` 결정 (없으면 default `~/Documents/vault`)
+1. `Read(~/.claude/tech-brief.local.md)` 시도해 `vault_path` 결정 (없으면 default `~/workspace/wooksang-marketplace-documents`)
 2. `Glob(<vault_path>/tech-brief/daily/*.md)` 실행해 모든 daily 파일 목록 획득
 3. 파일명 (`YYYY-MM-DD.md`) 기준 `[range_start_kst, range_end_kst]` 필터링 → target_files
 
